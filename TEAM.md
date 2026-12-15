@@ -22,7 +22,7 @@ P4 | Trưởng báo cáo (T6: phút 110–135) | Viết group_report.md, ket-qua
 | Chưa cung cấp | Chưa cung cấp | P2 | Phân loại mẫu 40 episode |
 | Chưa cung cấp | Chưa cung cấp | P3 | Rà soát và chốt sửa nhãn |
 | Chưa cung cấp | Chưa cung cấp | P4 | Báo cáo, quyết định và trình bày |
-| Chưa cung cấp | Chưa cung cấp | P5 | Điều phối, bảo mật và kiểm hồ sơ |
+| Nguyễn Thành Đạt | 2A202603258 | P5 | Điều phối, bảo mật và kiểm hồ sơ |
 
 | Mã  | Vai trò          | Dẫn chặng      | Việc chính                                                                           |
 | --- | ---------------- | -------------- | ------------------------------------------------------------------------------------ |
