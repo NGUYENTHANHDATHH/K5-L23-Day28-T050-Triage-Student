@@ -18,7 +18,7 @@ P3 | Trưởng sửa nhãn (T5: phút 90–110) | Tổng hợp và chốt ket-qu
 P4 | Trưởng báo cáo (T6: phút 110–135) | Viết group_report.md, ket-qua/decision.md và slide ket-qua/present.pdf (5 slide)
 | Họ và tên | MSSV | Vai trò | Phần việc |
 | --- | --- | --- | --- |
-| Đỗ Anh Ho | 2A202604061 | P1 | Tái lập số liệu và cắt lát |
+| Đỗ Anh Hoàng | 2A202604061 | P1 | Tái lập số liệu và cắt lát |
 | Nguyễn Hải Nam | 2A202603309 | P2 | Phân loại mẫu 40 episode |
 | Chưa cung cấp | Chưa cung cấp | P3 | Rà soát và chốt sửa nhãn |
 | Chưa cung cấp | Chưa cung cấp | P4 | Báo cáo, quyết định và trình bày |
