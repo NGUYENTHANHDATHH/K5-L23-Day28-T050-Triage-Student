@@ -1,0 +1,202 @@
+[
+  {
+    "ep": "05-yaw-L1227-11",
+    "root_cause": "LBL",
+    "evidence": "Lỗi yaw 5 frame, trung vị 104 điểm LiDAR ở khoảng cách 17,2 m nhưng bước nhảy hướng nhãn tới 173,0° (gần đảo chiều 180°). Vật gần và đủ điểm nên nghiêng LBL; cần kiểm định hướng cụm điểm BEV từng frame trên track L1227 để xác nhận nhãn lật hướng."
+  },
+  {
+    "ep": "05-size-L1325-22",
+    "root_cause": "LBL",
+    "evidence": "Lỗi size 4 frame, trung vị 181 điểm LiDAR ở 57,1 m, bước nhảy diện tích nhãn 7,78 m² (rất lớn) nên nghiêng LBL. Vì nằm gần khoảng đứt dữ liệu, giữ giả thuyết phụ PRC; phân biệt bằng cách đo l×w của nhãn ở các frame trước/sau gap và đếm số track khác cùng lỗi quanh gap."
+  },
+  {
+    "ep": "02-id-L1298-37",
+    "root_cause": "MDL",
+    "evidence": "Đổi ID 1 frame dù trung vị 443 điểm LiDAR, khoảng cách rất gần 8,3 m và IoU đạt 0,838. Tín hiệu cảm biến và vị trí hộp đều tốt nên nghiêng MDL (lỗi gán ID của tracker v2); kiểm thêm v1 ở cùng frame để loại trừ lỗi chia tách nhãn."
+  },
+  {
+    "ep": "03-cls-L1112-7",
+    "root_cause": "LBL",
+    "evidence": "Lệch class 1 frame tại khoảng cách 12,8 m với trung vị 1038 điểm LiDAR (rất dày, đủ quan sát hình học). Tạm gán LBL (nghi nhãn sai class); giả thuyết còn lại là MDL (lỗi phân loại/mapping class của v2, nhất là nếu thuộc nhóm class 5) — phân biệt bằng cách xem class nhãn suốt track L1112 và đối chiếu dự đoán v1."
+  },
+  {
+    "ep": "02-id-P20026-3",
+    "root_cause": "MDL",
+    "evidence": "Đổi ID 1 frame trên track dự đoán với 33 điểm LiDAR ở 29,7 m và IoU rất cao 0,940. Hộp khớp chặt về hình học nên nghiêng MDL (lỗi association); giả thuyết phụ LBL nếu track nhãn bị tách ID — kiểm số lượng và độ liên tục track nhãn tại frame lân cận."
+  },
+  {
+    "ep": "04-id-L1186-24",
+    "root_cause": "MDL",
+    "evidence": "Đổi ID 1 frame dù vật gần 10,4 m, trung vị tới 1768 điểm LiDAR và IoU 0,921. Điểm dày và hộp khớp rất sát nên loại trừ SNS, nghiêng MDL (tracker v2 đổi ID dự đoán); đối chiếu thêm v1 tại frame 24."
+  },
+  {
+    "ep": "01-id-P20318-58",
+    "root_cause": "MDL",
+    "evidence": "Đổi ID 1 frame với trung vị 119 điểm LiDAR ở 34,2 m và IoU 0,939. Độ phủ điểm đủ và khớp hình học cao cho thấy detector ổn, nghiêng MDL (lỗi gán track); kiểm thêm có ID nhãn nào tách/gộp quanh frame 58 để loại LBL."
+  },
+  {
+    "ep": "03-id-L1261-49",
+    "root_cause": "SNS",
+    "evidence": "Đổi ID 1 frame với trung vị 0 điểm LiDAR ở 14,8 m, IoU 0,945. Tạm gán SNS do hộp mất toàn bộ điểm LiDAR (che khuất hoặc mất quét); giả thuyết còn lại là LBL (hộp nhãn rỗng) hoặc MDL — phân biệt bằng số điểm ở các frame 47–51 và kiểm tra trên BEV xem có vật che chắn phía trước không."
+  },
+  {
+    "ep": "05-id-L1471-39",
+    "root_cause": "MDL",
+    "evidence": "Đổi ID 2 frame dù trung vị 446 điểm LiDAR ở 24,3 m và IoU 0,825. Vật rõ nét, mật độ điểm cao nên loại SNS, nghiêng MDL (tracker v2 tách/đổi ID dự đoán); kiểm thêm v1 ở frame 39–40 để xác nhận đây là hồi quy của v2."
+  },
+  {
+    "ep": "05-size-L1187-7",
+    "root_cause": "LBL",
+    "evidence": "Lỗi size 1 frame, trung vị 26 điểm LiDAR ở xa 68,3 m nhưng bước nhảy diện tích nhãn lên tới 9,49 m². Diện tích nhãn thay đổi đột ngột nên nghiêng LBL; giả thuyết phụ SNS vì ở 68,3 m điểm thưa khó ước lượng kích thước — phân biệt bằng l×w của nhãn ở frame 5–9 và kiểm tra trực tiếp phân bố điểm LiDAR."
+  },
+  {
+    "ep": "03-id-L1140-15",
+    "root_cause": "MDL",
+    "evidence": "Đổi ID 1 frame với trung vị 33 điểm LiDAR ở 28,8 m và IoU 0,794. Mật độ điểm đủ để phát hiện ổn định (IoU ~0,79) nên nghiêng MDL (tracker mất liên kết ID); kiểm v1 và số điểm frame 13–17 để loại trừ che khuất cục bộ (SNS)."
+  },
+  {
+    "ep": "01-cls-L1404-50",
+    "root_cause": "LBL",
+    "evidence": "Lệch class kéo dài 7 frame liên tiếp với trung vị 157 điểm LiDAR ở 34,2 m. Lỗi nhất quán nhiều frame trên cụm điểm rõ nghiêng LBL (nhãn gán sai class suốt đoạn); giả thuyết còn lại là MDL (sai mapping class của v2) — phân biệt bằng so sánh l×w×h nhãn và đối chiếu dự đoán class của v1."
+  },
+  {
+    "ep": "01-id-P20007-26",
+    "root_cause": "SNS",
+    "evidence": "Đổi ID 1 frame ở khoảng cách xa 41,0 m với trung vị 62 điểm LiDAR và IoU 0,937. Tạm gán SNS theo ngưỡng khoảng cách > 40 m (vùng xa dễ suy giảm đặc trưng); tuy nhiên 62 điểm và IoU 0,937 là khá cao nên giữ giả thuyết cạnh tranh MDL (lỗi tracker v2) — phân biệt bằng so IDSW của v1 tại cùng track và kiểm số điểm ở các frame liền kề."
+  },
+  {
+    "ep": "05-size-L1493-39",
+    "root_cause": "LBL",
+    "evidence": "Lỗi size 3 frame ở rất gần 10,2 m với trung vị 6966 điểm LiDAR và bước nhảy diện tích nhãn 3,43 m². Điểm LiDAR cực dày nhưng kích thước nhãn tự nhảy vọt nên nghiêng mạnh LBL; kiểm l×w×h các frame trước frame 39 để xác định giá trị nhãn chuẩn theo cụm điểm."
+  },
+  {
+    "ep": "01-id-L1371-49",
+    "root_cause": "MDL",
+    "evidence": "Đổi ID 1 frame với trung vị 16 điểm LiDAR ở 29,8 m và IoU 0,831. Tạm gán MDL do hộp vẫn khớp ở mức IoU 0,831; giả thuyết phụ SNS vì 16 điểm khá ít — phân biệt bằng đồ thị số điểm frame 47–51 và đối chiếu v1 ở cùng frame 49."
+  },
+  {
+    "ep": "05-size-L1110-0",
+    "root_cause": "LBL",
+    "evidence": "Lỗi size 1 frame với trung vị 44 điểm LiDAR ở 47,4 m và bước nhảy diện tích nhãn 0,00 m² (nhãn ổn định quanh frame 0). Tạm gán LBL theo nhóm lỗi cấu trúc, nhưng vì nhãn không nhảy kích thước và vật ở xa 47,4 m nên giả thuyết cạnh tranh là MDL (v2 ước lượng sai l/w/h) hoặc SNS — phân biệt bằng đối chiếu kích thước dự đoán v1/v2 với cụm điểm LiDAR."
+  },
+  {
+    "ep": "03-id-L1262-46",
+    "root_cause": "SNS",
+    "evidence": "Đổi ID 1 frame với trung vị 0 điểm LiDAR ở 9,3 m và IoU 0,895. Tạm gán SNS do hộp mất hoàn toàn điểm LiDAR (khả năng bị che khuất dù gần); giả thuyết còn lại là LBL (hộp nhãn đặt sai vị trí không chứa điểm) hoặc MDL — phân biệt bằng số điểm LiDAR ở frame 44–48 và quan sát vật che khuất trên BEV."
+  },
+  {
+    "ep": "03-id-P20066-18",
+    "root_cause": "MDL",
+    "evidence": "Đổi ID 1 frame ở khoảng cách gần 9,6 m với trung vị 588 điểm LiDAR và IoU 0,863. Mật độ điểm rất cao và độ chồng khớp tốt cho thấy lỗi nằm ở tracker v2 (MDL); kiểm thêm track nhãn tương ứng xem có sự kiện chia tách ở frame 18 không."
+  },
+  {
+    "ep": "05-id-P20038-16",
+    "root_cause": "MDL",
+    "evidence": "Đổi ID 1 frame với trung vị 51 điểm LiDAR ở 34,3 m và IoU 0,753. Đủ điểm quan sát và khớp hình học khá tốt nên nghiêng MDL (lỗi liên kết ID của v2); kiểm v1 và độ liên tục nhãn quanh frame 16 để loại LBL."
+  },
+  {
+    "ep": "04-id-P20162-23",
+    "root_cause": "MDL",
+    "evidence": "Đổi ID 1 frame với trung vị 286 điểm LiDAR ở 19,1 m và IoU 0,749. Vật gần và giàu điểm, không có dấu hiệu thiếu dữ liệu cảm biến nên nghiêng MDL (lỗi tracker v2); đối chiếu v1 ở frame 23 và kiểm track nhãn L1289 cùng frame."
+  },
+  {
+    "ep": "04-id-L1289-23",
+    "root_cause": "MDL",
+    "evidence": "Đổi ID 1 frame trên track nhãn với trung vị 634 điểm LiDAR ở 19,0 m và IoU 0,749 (cặp cùng cụm sự kiện với P20162 ở frame 23). Điểm dày loại trừ SNS, nghiêng MDL (hoán đổi/đổi ID của tracker v2); kiểm thêm hai vật đi gần nhau trên BEV."
+  },
+  {
+    "ep": "03-id-L1108-5",
+    "root_cause": "PRC",
+    "evidence": "Đổi ID 1 frame sát khoảng đứt dữ liệu (ego = null), dù ở rất gần 7,4 m với 1416 điểm LiDAR và IoU 0,808. Khoảng đứt làm mất phép biến đổi chuyển động giữa frame nên giữ PRC; giả thuyết phụ MDL — phân biệt bằng cách đếm số track khác cũng đổi ID hoặc miss ngay quanh khoảng đứt này."
+  },
+  {
+    "ep": "02-id-P20092-22",
+    "root_cause": "MDL",
+    "evidence": "Đổi ID 1 frame với trung vị 52 điểm LiDAR ở 38,6 m và IoU 0,736. Mật độ điểm đủ để phát hiện hộp ở IoU 0,736 nên nghiêng MDL (lỗi tracker v2 ở rìa tầm trung); kiểm số điểm ở frame 20–24 và đối chiếu v1 để loại yếu tố khoảng cách (SNS)."
+  },
+  {
+    "ep": "04-id-P20072-16",
+    "root_cause": "SNS",
+    "evidence": "Đổi ID 1 frame ở khoảng cách xa 43,0 m với trung vị chỉ 12 điểm LiDAR và IoU 0,708. Vừa xa (> 40 m) vừa thưa điểm nên nghiêng SNS (tín hiệu LiDAR yếu làm dao động dự đoán); giả thuyết phụ MDL — phân biệt bằng đối chiếu IDSW của v1 trên cùng đối tượng."
+  },
+  {
+    "ep": "04-miss-L1132-1",
+    "root_cause": "PRC",
+    "evidence": "Lỗi miss 3 frame gần khoảng đứt dữ liệu dù vật ở gần 17,2 m và có trung vị 104 điểm LiDAR. Do đủ điểm nhưng trùng vùng đứt ego nên giữ giả thuyết PRC; giả thuyết phụ MDL — phân biệt bằng tỉ lệ track lỗi trong 2 frame quanh gap so với phần còn lại của sequence_04 và kiểm kết quả v1."
+  },
+  {
+    "ep": "04-fp-P20284-53",
+    "root_cause": "SNS",
+    "evidence": "Lỗi FP kéo dài 4 frame với trung vị 0 điểm LiDAR ở khoảng cách 25,9 m. Tạm gán SNS (vùng mất điểm / phản xạ nhiễu khiến hộp không có điểm trong khung); giả thuyết cạnh tranh là MDL (v2 sinh dương tính giả từ nhiễu nền) hoặc LBL (sót nhãn thật) — phân biệt bằng kiểm tra cụm điểm quanh hộp trên BEV và đối chiếu v1."
+  },
+  {
+    "ep": "05-miss-L1491-39",
+    "root_cause": "SNS",
+    "evidence": "Lỗi miss 5 frame ở rất xa 62,4 m và trung vị 0 điểm LiDAR trong hộp. Không có điểm LiDAR tại tầm xa > 60 m cho thấy vượt giới hạn cảm biến (SNS); giả thuyết phụ LBL nếu hộp nhãn nội suy kéo dài quá phạm vi có điểm — kiểm số điểm ở các frame trước/sau đoạn 39–43."
+  },
+  {
+    "ep": "04-miss-L1233-15",
+    "root_cause": "SNS",
+    "evidence": "Lỗi miss 7 frame ở xa 61,5 m với trung vị 0 điểm LiDAR trong hộp. Tín hiệu cảm biến hoàn toàn trống ở tầm xa > 60 m nên nghiêng SNS; kiểm thêm quỹ đạo hộp nhãn ở frame 12–23 xem hộp có điểm ở đoạn đầu/cuối để loại nhãn nội suy thừa (LBL)."
+  },
+  {
+    "ep": "02-miss-L1189-9",
+    "root_cause": "MDL",
+    "evidence": "Lỗi miss 5 frame với trung vị 57 điểm LiDAR ở khoảng cách trung bình 23,0 m. Vật gần vừa phải và có tới 57 điểm (đủ để nhận diện) nhưng v2 bỏ sót nên nghiêng MDL; kiểm thêm v1 có khớp được đoạn này không và kiểm gần gap của sequence_02 để loại PRC."
+  },
+  {
+    "ep": "03-miss-L1140-12",
+    "root_cause": "MDL",
+    "evidence": "Lỗi miss 4 frame với trung vị 76 điểm LiDAR ở 23,7 m. Điểm LiDAR dày (76 điểm) ở khoảng cách gần 24 m nhưng v2 bỏ sót nên nghiêng MDL (lỗi detector hoặc tụt recall class 5 ở v2); đối chiếu v1 tại frame 12–15 và kiểm tốc độ/che khuất cục bộ."
+  },
+  {
+    "ep": "05-fp-P20128-12",
+    "root_cause": "MDL",
+    "evidence": "Lỗi FP 3 frame với trung vị 69 điểm LiDAR ở 37,0 m. Hộp dự đoán ôm tới 69 điểm LiDAR nhưng không khớp nhãn nào: tạm gán MDL (dương tính giả của v2 trên cụm điểm nền hoặc lệch IoU < 0,3); giả thuyết cạnh tranh là LBL (sót nhãn vật thể thật) — phân biệt bằng kiểm tra hình dạng cụm điểm BEV ở frame 12–14."
+  },
+  {
+    "ep": "04-miss-L1210-13",
+    "root_cause": "SNS",
+    "evidence": "Lỗi miss 4 frame ở 38,4 m với trung vị 0 điểm LiDAR trong hộp. Không có điểm LiDAR phản hồi nên nghiêng SNS (che khuất hoặc ngoài vùng quét); giả thuyết phụ LBL (nhãn nội suy trên frame không có điểm) — kiểm số điểm các frame kề trước/sau và kết quả v1."
+  },
+  {
+    "ep": "03-fp-P20269-46",
+    "root_cause": "SNS",
+    "evidence": "Lỗi FP 3 frame với trung vị 0 điểm LiDAR ở 26,2 m. Tạm gán SNS (vùng rỗng điểm trong hộp, có thể do lệch góc/tạp xạ); giả thuyết cạnh tranh là MDL (mô hình v2 tự sinh dự đoán ảo không có điểm hỗ trợ) — phân biệt bằng xem v1 có sinh hộp tương tự và kiểm điểm xung quanh trên BEV."
+  },
+  {
+    "ep": "01-miss-L1403-48",
+    "root_cause": "SNS",
+    "evidence": "Lỗi miss 7 frame ở khoảng cách xa 55,8 m và trung vị 0 điểm LiDAR. Vừa xa (> 50 m) vừa không có điểm trong hộp nên nghiêng SNS (hết tầm/mất tia); kiểm điểm LiDAR ở các frame đầu track L1403 để loại khả năng nhãn kéo dài quá vật (LBL)."
+  },
+  {
+    "ep": "03-miss-L1243-22",
+    "root_cause": "PRC",
+    "evidence": "Lỗi miss 3 frame nằm sát khoảng đứt dữ liệu, đồng thời trung vị 0 điểm LiDAR ở 43,2 m. Hai giả thuyết PRC (ảnh hưởng khoảng đứt) và SNS (0 điểm ở xa > 40 m) cùng khớp; tạm giữ PRC theo quy tắc ưu tiên vùng gap và cần phân biệt bằng cách đo tỉ lệ lỗi các track khác quanh gap cùng số điểm trước/sau gap."
+  },
+  {
+    "ep": "01-fp-P20006-0",
+    "root_cause": "MDL",
+    "evidence": "Lỗi FP 6 frame với trung vị 313 điểm LiDAR ở 25,3 m. Cụm điểm rất dày (313 điểm) nhưng không khớp nhãn nào: tạm gán MDL (dự đoán lệch vị trí/kích thước khiến IoU < 0,3 hoặc bắt nhầm vật tĩnh); giả thuyết cạnh tranh là LBL (bỏ sót gán nhãn) — phân biệt bằng kiểm tra hộp nhãn gần nhất quanh frame 0–5 trên BEV."
+  },
+  {
+    "ep": "05-miss-L1527-44",
+    "root_cause": "SNS",
+    "evidence": "Lỗi miss 4 frame ở khoảng cách 45,7 m với trung vị 0 điểm LiDAR trong hộp. Không có dữ liệu điểm ở tầm > 45 m nên nghiêng SNS (suy hao cảm biến/che khuất); kiểm các frame trước frame 44 của track L1527 và đối chiếu v1 để loại nhãn dư (LBL)."
+  },
+  {
+    "ep": "03-fp-P20138-22",
+    "root_cause": "PRC",
+    "evidence": "Lỗi FP 3 frame sát khoảng đứt dữ liệu, trung vị 111 điểm LiDAR ở 40,2 m. Nằm ngay vùng đứt ego nên giữ giả thuyết PRC (lệch đồng bộ/dịch chuyển hộp quanh gap làm IoU < 0,3); giả thuyết phụ MDL hoặc LBL — phân biệt bằng kiểm số track cùng lỗi quanh gap và vị trí hộp nhãn lân cận."
+  },
+  {
+    "ep": "03-miss-L1125-6",
+    "root_cause": "PRC",
+    "evidence": "Lỗi miss kéo dài 9 frame sát khoảng đứt dữ liệu với trung vị 24 điểm LiDAR ở 33,6 m. Có 24 điểm vẫn đủ khả năng quan sát nhưng nằm cạnh gap nên giữ PRC; giả thuyết cạnh tranh là MDL (bỏ sót trên chuỗi dài) — phân biệt bằng so sánh số liệu v1 ở cùng đoạn frame 6–14 và đếm track đồng thời lỗi quanh gap."
+  },
+  {
+    "ep": "01-miss-L1369-42",
+    "root_cause": "MDL",
+    "evidence": "Lỗi miss kéo dài 13 frame ở khoảng cách gần 13,7 m với trung vị 37 điểm LiDAR. Vật gần và luôn có điểm hỗ trợ (không nằm sát gap) mà v2 bỏ sót suốt 13 frame nên nghiêng mạnh MDL; đối chiếu thêm v1 trên track L1369 và class của nhãn để kiểm xem có thuộc nhóm class 5 bị tụt recall hay không."
+  }
+]

@@ -19,7 +19,7 @@ P4 | Trưởng báo cáo (T6: phút 110–135) | Viết group_report.md, ket-qua
 | Họ và tên | MSSV | Vai trò | Phần việc |
 | --- | --- | --- | --- |
 | Chưa cung cấp | Chưa cung cấp | P1 | Tái lập số liệu và cắt lát |
-| Chưa cung cấp | Chưa cung cấp | P2 | Phân loại mẫu 40 episode |
+| Nguyễn Hải Nam | 2A202603309 | P2 | Phân loại mẫu 40 episode |
 | Chưa cung cấp | Chưa cung cấp | P3 | Rà soát và chốt sửa nhãn |
 | Chưa cung cấp | Chưa cung cấp | P4 | Báo cáo, quyết định và trình bày |
 | Nguyễn Thành Đạt | 2A202603258 | P5 | Điều phối, bảo mật và kiểm hồ sơ |
